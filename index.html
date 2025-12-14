@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vamsi Krishna - ODI & Java Backend Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-text: #333;
+            --section-border: #f1f5f9;
+            --section-title: #1e293b;
+            --chip-bg: rgba(255,255,255,0.15);
+            --chip-bg-hover: rgba(255,255,255,0.25);
+            --summary-bg: linear-gradient(135deg, #fef3c7, #fde68a);
+            --skill-bg: #f8fafc;
+            --duration-bg: #eff6ff;
+            --duration-text: #3b82f6;
+            --contact-section-bg: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            --contact-link-bg: rgba(255,255,255,0.1);
+            --contact-link-border: rgba(255,255,255,0.2);
+            --body-text: #333;
+        }
+
+        body.dark {
+            --bg-gradient: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+            --card-bg: rgba(15, 23, 42, 0.98);
+            --card-text: #e5e7eb;
+            --section-border: #1f2933;
+            --section-title: #e5e7eb;
+            --chip-bg: rgba(15,23,42,0.8);
+            --chip-bg-hover: rgba(30,64,175,0.9);
+            --summary-bg: linear-gradient(135deg, #0f172a, #020617);
+            --skill-bg: #020617;
+            --duration-bg: #1d4ed8;
+            --duration-text: #e5e7eb;
+            --contact-section-bg: linear-gradient(135deg, #020617 0%, #0b1120 100%);
+            --contact-link-bg: rgba(15,23,42,0.9);
+            --contact-link-border: rgba(37,99,235,0.6);
+            --body-text: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--body-text);
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .resume-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+            animation: fadeInScale 0.8s ease-out;
+            position: relative;
+            color: var(--card-text);
+            transition: background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Theme + Download controls */
+        .top-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1100;
+            display: flex;
+            gap: 10px;
+        }
+
+        .toggle-btn, .download-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            background: rgba(15,23,42,0.9);
+            color: #e5e7eb;
+            box-shadow: 0 10px 25px rgba(15,23,42,0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+        }
+
+        body.dark .toggle-btn, body.dark .download-btn {
+            background: rgba(248,250,252,0.9);
+            color: #0f172a;
+            box-shadow: 0 10px 25px rgba(15,23,42,0.7);
+        }
+
+        .toggle-btn:hover, .download-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(15,23,42,0.6);
+        }
+
+        .toggle-indicator {
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #fbbf24, #f97316);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark .toggle-indicator {
+            background: linear-gradient(135deg, #38bdf8, #1d4ed8);
+        }
+
+        .toggle-indicator::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border-radius: 999px;
+            background: #0f172a;
+            transform: translateX(-100%);
+            transition: transform 0.25s ease;
+        }
+
+        body.dark .toggle-indicator::after {
+            transform: translateX(100%);
+        }
+
+        /* Profile Header */
+        .profile-header {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 50%, #1e40af 100%);
+            color: white;
+            padding: 50px 40px;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.4s ease;
+        }
+
+        body.dark .profile-header {
+            background: linear-gradient(135deg, #0f172a 0%, #020617 50%, #111827 100%);
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(160deg); }
+        }
+
+        .profile-content {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 40px;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Profile image as vertical rectangle, aligned with existing grid */
+        .profile-pic-container {
+            position: relative;
+            animation: profileFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes profileFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .profile-pic {
+            width: 100%;
+            max-width: 180px;
+            aspect-ratio: 3 / 4;
+            border-radius: 18px;
+            border: 4px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+            object-fit: cover;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-pic:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 26px 55px rgba(0,0,0,0.45);
+        }
+
+        .profile-text {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .name {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            background: linear-gradient(45deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title {
+            font-size: 1.4rem;
+            font-weight: 500;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            background: var(--chip-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-3px);
+            background: var(--chip-bg-hover);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .section {
+            padding: 40px;
+            border-bottom: 1px solid var(--section-border);
+            position: relative;
+            transition: border-color 0.4s ease;
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--section-title);
+            transition: color 0.4s ease;
+        }
+
+        .section-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-section {
+            background: var(--contact-section-bg);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            transition: background 0.4s ease;
+        }
+
+        .contact-section h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #3b82f6, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-section p {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .contact-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: var(--contact-link-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border: 1px solid var(--contact-link-border);
+            height: 80px;
+            overflow: hidden;
+        }
+
+        .contact-link:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details {
+            flex: 1;
+            text-align: left;
+            overflow: hidden;
+        }
+
+        .contact-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+            opacity: 0.9;
+        }
+
+        .contact-url {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            line-height: 1.2;
+            word-break: break-all;
+            max-height: 2.4em;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .block-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .skill-card, .experience-item, .project-item, .education-item {
+            background: var(--skill-bg);
+            padding: 25px;
+            border-radius: 16px;
+            border-left: 4px solid #3b82f6;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before,
+        .experience-item::before,
+        .project-item::before,
+        .education-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(59,130,246,0.14), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .skill-card:hover::before,
+        .experience-item:hover::before,
+        .project-item:hover::before,
+        .education-item:hover::before {
+            opacity: 1;
+        }
+
+        .skill-card:hover, .experience-item:hover, .project-item:hover, .education-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.18);
+        }
+
+        .skill-title, .job-title {
+            font-weight: 600;
+            color: var(--section-title);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            transition: color 0.4s ease;
+        }
+
+        .company-duration {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        body.dark .company-duration {
+            color: #cbd5f5;
+        }
+
+        .duration {
+            background: var(--duration-bg);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--duration-text);
+            font-weight: 600;
+        }
+
+        .summary {
+            background: var(--summary-bg);
+            padding: 25px;
+            border-radius: 16px;
+            border-left: 5px solid #f59e0b;
+            margin-bottom: 25px;
+            color: #78350f;
+        }
+
+        body.dark .summary {
+            color: #e5e7eb;
+            border-left-color: #f97316;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 6px 0;
+            color: #64748b;
+            font-size: 0.95rem;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        body.dark .skill-list li {
+            color: #cbd5f5;
+        }
+
+        .skill-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .profile-content {
+                grid-template-columns: 120px 1fr;
+                gap: 25px;
+                padding: 0 20px;
+            }
+            .profile-pic {
+                max-width: 140px;
+            }
+            .name { font-size: 2.2rem; }
+            .section { padding: 25px 20px; }
+            .block-content { grid-template-columns: 1fr; }
+            .contact-links { 
+                grid-template-columns: 1fr; 
+                max-width: 350px;
+            }
+            .contact-link {
+                height: 70px;
+                padding: 15px;
+            }
+            .top-controls {
+                top: 12px;
+                right: 12px;
+            }
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.4);
+        }
+
+        @media print {
+            body { background: white !important; }
+            .resume-card { box-shadow: none !important; }
+            .contact-section { display: none !important; }
+            .print-btn { display: none !important; }
+            .top-controls { display: none !important; }
+            .profile-header { background: #2563eb !important; -webkit-print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme + Download buttons -->
+    <div class="top-controls">
+        <button class="toggle-btn" id="themeToggle">
+            <span class="toggle-indicator"></span>
+            <span id="themeLabel">Dark mode</span>
+        </button>
+        <a href="vamsi_krishna.pdf" target="_blank" class="download-btn">
+    <i class="fas fa-file-download"></i>
+    <span>View Resume</span>
+</a>
+
+    </div>
+
+    <div class="container">
+        <div class="resume-card">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-content">
+                    <div class="profile-pic-container">
+                        <img src="vamsikrishna.jpeg" alt="Vamsi Krishna" class="profile-pic">
+                    </div>
+                    <div class="profile-text">
+                        <h1 class="name">Vamsi Krishna</h1>
+                        <p class="title">ODI & Java Backend Developer</p>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Hyderabad
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                (+91) 9704960732
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                pathallapallivamsi2001@gmail.com
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h2>Summary</h2>
+                </div>
+                <div class="summary">
+                    <p>Having <strong>2.4 years of experience</strong>, including 1.8 years in Java Backend Development and 6 months in Application Support.</p>
+                    <p>Good communication and interpersonal skills to build positive relationships with colleagues.</p>
+                </div>
+            </div>
+
+            <!-- Technical Profile -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h2>Technical Profile</h2>
+                </div>
+                <div class="block-content">
+                    <div class="skill-card">
+                        <div class="skill-title">Core Java</div>
+                        <ul class="skill-list">
+                            <li>Strong OOP concepts: Inheritance, Polymorphism, Encapsulation, Abstraction</li>
+                            <li>Static and non-static methods &amp; variables</li>
+                            <li>Exception Handling &amp; Collections Framework</li>
+                            <li>Data Structures, Iterator, ListIterator, Comparator, Comparable</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-title">Spring Framework (Spring Boot)</div>
+                        <ul class="skill-list">
+                            <li>Auto Configuration, Starters, Actuators</li>
+                            <li>Dependency Injection (Constructor, Setter, Field)</li>
+                            <li>Spring Data JPA, CrudRepository, JpaRepository</li>
+                            <li>RESTful services (RestTemplate, WebClient)</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-title">Oracle Data Integrator (ODI 12c)</div>
+                        <ul class="skill-list">
+                            <li>ETL development with Oracle databases</li>
+                            <li>Knowledge of ODI 12.2.1.4.0 version</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-title">Databases &amp; Tools</div>
+                        <ul class="skill-list">
+                            <li>MySQL 8.6.4, Oracle DB 11g</li>
+                            <li>Docker, AWS EC2, S3</li>
+                            <li>Git/GitHub, Swagger, Lombok</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Experience -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h2>Professional Experience</h2>
+                </div>
+                <div class="experience-item">
+                    <div class="job-title">Java Backend Developer</div>
+                    <div class="company-duration">
+                        <span>HyperSoft Technologies, Hyderabad</span>
+                        <span class="duration">Mar 2024 - Nov 2025</span>
+                    </div>
+                    <ul class="skill-list" style="padding-left: 20px;">
+                        <li>Developed backend REST APIs using Spring Boot</li>
+                        <li>Worked on microservice-based architecture</li>
+                        <li>Implemented Singleton &amp; Strategy design patterns</li>
+                        <li>Integrated Spring Data JPA for database operations</li>
+                    </ul>
+                </div>
+                <div class="experience-item">
+                    <div class="job-title">Application Support Engineer</div>
+                    <div class="company-duration">
+                        <span>UBI Services Limited</span>
+                        <span class="duration">Aug 2023 - Feb 2024</span>
+                    </div>
+                    <ul class="skill-list" style="padding-left: 20px;">
+                        <li>Provided production &amp; application support</li>
+                        <li>Handled incident analysis &amp; resolution</li>
+                        <li>Coordinated with development &amp; infrastructure teams</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Projects -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h2>Projects</h2>
+                </div>
+                <div class="project-item">
+                    <div class="job-title">Pickles E-Commerce Backend Application</div>
+                    <div class="company-duration">
+                        <span style="color: #059669; font-weight: 600;">Spring Boot Microservice</span>
+                    </div>
+                    <ul class="skill-list" style="padding-left: 20px;">
+                        <li>Spring Boot based backend for pickles selling platform</li>
+                        <li>Designed REST APIs for product &amp; order management</li>
+                        <li>Applied Singleton &amp; Strategy design patterns</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h2>Education</h2>
+                </div>
+                <div class="education-item">
+                    <div class="job-title">B.Tech (CSE)</div>
+                    <div class="company-duration">
+                        <span>Malineni Perumallu Educational Society's Group, Guntur</span>
+                        <span class="duration">CGPA: 7.6</span>
+                    </div>
+                </div>
+                <div class="education-item">
+                    <div class="job-title">Intermediate</div>
+                    <div class="company-duration">
+                        <span>Sri Gudibandi Somireddy Junior College, Kollipara</span>
+                        <span class="duration">Marks: 932</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="contact-section">
+        <div class="container">
+            <h3>Get In Touch</h3>
+            <p>Ready to discuss opportunities? I'm just a click away!</p>
+            <div class="contact-links">
+                <a href="mailto:pathallapallivamsi2001@gmail.com" class="contact-link">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <div class="contact-title">Gmail</div>
+                        <div class="contact-url">pathallapallivamsi2001@gmail.com</div>
+                    </div>
+                </a>
+                <a href="tel:+919704960732" class="contact-link">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <div class="contact-title">Mobile</div>
+                        <div class="contact-url">+91 9704960732</div>
+                    </div>
+                </a>
+                <a href="#" target="_blank" class="contact-link" title="Add your LinkedIn profile">
+                    <div class="contact-icon" style="background: linear-gradient(135deg, #0a66c2, #1d4ed8);">
+                        <i class="fab fa-linkedin-in"></i>
+                    </div>
+                    <div class="contact-details">
+                        <div class="contact-title">LinkedIn</div>
+                        <div class="contact-url">Add your LinkedIn URL</div>
+                    </div>
+                </a>
+                <a href="https://github.com/vamsi97049" target="_blank" class="contact-link" title="Add your GitHub profile">
+                    <div class="contact-icon" style="background: linear-gradient(135deg, #333, #666);">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <div class="contact-details">
+                        <div class="contact-title">GitHub</div>
+                        <div class="contact-url">Add your GitHub URL</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()" title="Print Resume">
+        <i class="fas fa-print"></i>
+    </button>
+
+    <script>
+        // Intersection animation – lighter slide
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -60px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.transition = 'transform 0.6s ease, opacity 0.6s ease';
+                    entry.target.style.transform = 'translateY(0)';
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.skill-card, .experience-item, .project-item, .education-item, .contact-link').forEach(el => {
+            el.style.transform = 'translateY(24px)';
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+
+        // Profile picture additional hover handled by CSS
+
+        // Theme toggle (dark / light) with localStorage
+        const body = document.body;
+        const themeToggle = document.getElementById('themeToggle');
+        const themeLabel = document.getElementById('themeLabel');
+
+        function setTheme(mode) {
+            if (mode === 'dark') {
+                body.classList.add('dark');
+                themeLabel.textContent = 'Light mode';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.remove('dark');
+                themeLabel.textContent = 'Dark mode';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            setTheme('dark');
+        } else {
+            setTheme('light');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('dark')) {
+                setTheme('light');
+            } else {
+                setTheme('dark');
+            }
+        });
+
+        const downloadBtn = document.getElementById('downloadBtn');
+  downloadBtn.addEventListener('click', () => {
+      const link = document.createElement('a');
+      // Use the PDF file name relative to the HTML file / server root
+      link.href = 'vamsi_krishna.pdf';
+      link.download = 'vamsi_krishna.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+  });
+    </script>
+</body>
+</html>
