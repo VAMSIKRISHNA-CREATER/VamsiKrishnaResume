@@ -112,6 +112,7 @@
             color: #e5e7eb;
             box-shadow: 0 10px 25px rgba(15,23,42,0.4);
             transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+            text-decoration: none;
         }
 
         body.dark .toggle-btn, body.dark .download-btn {
@@ -193,7 +194,6 @@
             z-index: 2;
         }
 
-        /* Profile image as vertical rectangle, aligned with existing grid */
         .profile-pic-container {
             position: relative;
             animation: profileFloat 3s ease-in-out infinite;
@@ -247,7 +247,7 @@
         .contact-info {
             display: flex;
             flex-wrap: wrap;
-            gap: 20px;
+            gap: 12px;
         }
 
         .contact-item {
@@ -260,6 +260,7 @@
             background: var(--chip-bg);
             backdrop-filter: blur(10px);
             border-radius: 25px;
+            font-size: 0.9rem;
         }
 
         .contact-item:hover {
@@ -395,7 +396,7 @@
 
         .block-content {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 25px;
             margin-top: 20px;
         }
@@ -451,6 +452,8 @@
             margin-bottom: 15px;
             color: #64748b;
             font-weight: 500;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         body.dark .company-duration {
@@ -504,32 +507,6 @@
             font-weight: bold;
         }
 
-        @media (max-width: 768px) {
-            .profile-content {
-                grid-template-columns: 120px 1fr;
-                gap: 25px;
-                padding: 0 20px;
-            }
-            .profile-pic {
-                max-width: 140px;
-            }
-            .name { font-size: 2.2rem; }
-            .section { padding: 25px 20px; }
-            .block-content { grid-template-columns: 1fr; }
-            .contact-links { 
-                grid-template-columns: 1fr; 
-                max-width: 350px;
-            }
-            .contact-link {
-                height: 70px;
-                padding: 15px;
-            }
-            .top-controls {
-                top: 12px;
-                right: 12px;
-            }
-        }
-
         .print-btn {
             position: fixed;
             bottom: 30px;
@@ -552,6 +529,176 @@
             box-shadow: 0 15px 40px rgba(16, 185, 129, 0.4);
         }
 
+        /* =========================
+           RESPONSIVE STYLES
+           ========================= */
+
+        @media (max-width: 992px) {
+            .profile-header {
+                padding: 30px 20px;
+            }
+            .section {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 12px;
+            }
+
+            .top-controls {
+                top: 10px;
+                right: 10px;
+                gap: 6px;
+            }
+
+            .toggle-btn, .download-btn {
+                padding: 6px 10px;
+                font-size: 0.75rem;
+            }
+
+            .profile-header {
+                padding: 24px 16px;
+            }
+
+            .profile-content {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                padding: 0;
+                text-align: center;
+                justify-items: center;
+            }
+
+            .profile-pic {
+                max-width: 130px;
+            }
+
+            .profile-text {
+                align-items: center;
+            }
+
+            .name {
+                font-size: 1.9rem;
+            }
+
+            .title {
+                font-size: 1.05rem;
+                margin-bottom: 12px;
+            }
+
+            .contact-info {
+                justify-content: center;
+            }
+
+            .contact-item {
+                font-size: 0.8rem;
+                padding: 6px 10px;
+            }
+
+            .section {
+                padding: 22px 14px;
+            }
+
+            .section-header {
+                font-size: 1.1rem;
+                margin-bottom: 18px;
+            }
+
+            .section-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 1rem;
+            }
+
+            .summary {
+                padding: 18px;
+                font-size: 0.9rem;
+            }
+
+            .block-content {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .skill-card, .experience-item, .project-item, .education-item {
+                padding: 18px;
+            }
+
+            .company-duration {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .contact-section {
+                padding: 30px 16px 40px;
+            }
+
+            .contact-section h3 {
+                font-size: 1.6rem;
+            }
+
+            .contact-section p {
+                font-size: 0.95rem;
+                margin-bottom: 24px;
+            }
+
+            .contact-links {
+                grid-template-columns: 1fr;
+                max-width: 100%;
+            }
+
+            .contact-link {
+                height: auto;
+                padding: 15px;
+            }
+
+            .contact-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 1.1rem;
+            }
+
+            .print-btn {
+                width: 52px;
+                height: 52px;
+                bottom: 20px;
+                right: 16px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .name {
+                font-size: 1.7rem;
+            }
+
+            .title {
+                font-size: 0.95rem;
+            }
+
+            .contact-item {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .section {
+                padding: 18px 12px;
+            }
+
+            .skill-title, .job-title {
+                font-size: 1rem;
+            }
+
+            .skill-list li {
+                font-size: 0.85rem;
+            }
+        }
+
         @media print {
             body { background: white !important; }
             .resume-card { box-shadow: none !important; }
@@ -569,11 +716,10 @@
             <span class="toggle-indicator"></span>
             <span id="themeLabel">Dark mode</span>
         </button>
-        <a href="vamsi_krishna.pdf" target="_blank" class="download-btn">
-    <i class="fas fa-file-download"></i>
-    <span>View Resume</span>
-</a>
-
+        <a href="vamsi_krishna.pdf" target="_blank" class="download-btn" id="downloadBtn">
+            <i class="fas fa-file-download"></i>
+            <span>View Resume</span>
+        </a>
     </div>
 
     <div class="container">
@@ -586,7 +732,7 @@
                     </div>
                     <div class="profile-text">
                         <h1 class="name">Vamsi Krishna</h1>
-                        <p class="title">ODI & Java Backend Developer</p>
+                        <p class="title">ODI &amp; Java Backend Developer</p>
                         <div class="contact-info">
                             <div class="contact-item">
                                 <i class="fas fa-map-marker-alt"></i>
@@ -633,8 +779,8 @@
                         <ul class="skill-list">
                             <li>Strong OOP concepts: Inheritance, Polymorphism, Encapsulation, Abstraction</li>
                             <li>Static and non-static methods &amp; variables</li>
-                            <li>Exception Handling &amp; Collections Framework</li>
-                            <li>Data Structures, Iterator, ListIterator, Comparator, Comparable</li>
+                            <li>Exception handling &amp; Collections Framework</li>
+                            <li>Data structures, Iterator, ListIterator, Comparator, Comparable</li>
                         </ul>
                     </div>
                     <div class="skill-card">
@@ -779,13 +925,13 @@
                         <div class="contact-url">Add your LinkedIn URL</div>
                     </div>
                 </a>
-                <a href="https://github.com/vamsi97049" target="_blank" class="contact-link" title="Add your GitHub profile">
+                <a href="https://github.com/vamsi97049" target="_blank" class="contact-link" title="GitHub profile">
                     <div class="contact-icon" style="background: linear-gradient(135deg, #333, #666);">
                         <i class="fab fa-github"></i>
                     </div>
                     <div class="contact-details">
                         <div class="contact-title">GitHub</div>
-                        <div class="contact-url">Add your GitHub URL</div>
+                        <div class="contact-url">https://github.com/vamsi97049</div>
                     </div>
                 </a>
             </div>
@@ -797,7 +943,7 @@
     </button>
 
     <script>
-        // Intersection animation – lighter slide
+        // Intersection animation
         const observerOptions = {
             threshold: 0.15,
             rootMargin: '0px 0px -60px 0px'
@@ -819,9 +965,7 @@
             observer.observe(el);
         });
 
-        // Profile picture additional hover handled by CSS
-
-        // Theme toggle (dark / light) with localStorage
+        // Theme toggle with localStorage
         const body = document.body;
         const themeToggle = document.getElementById('themeToggle');
         const themeLabel = document.getElementById('themeLabel');
@@ -854,15 +998,15 @@
         });
 
         const downloadBtn = document.getElementById('downloadBtn');
-  downloadBtn.addEventListener('click', () => {
-      const link = document.createElement('a');
-      // Use the PDF file name relative to the HTML file / server root
-      link.href = 'vamsi_krishna.pdf';
-      link.download = 'vamsi_krishna.pdf';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-  });
+        downloadBtn.addEventListener('click', (e) => {
+            // optional: keep default open-in-new-tab + trigger download
+            const link = document.createElement('a');
+            link.href = 'vamsi_krishna.pdf';
+            link.download = 'vamsi_krishna.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
     </script>
 </body>
 </html>
